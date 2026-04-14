@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>my little planner 🌸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Nunito&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+:root {
+  --bg: #fdf6f9;
+  --pink: #f2a7c3;
+  --pink-light: #fde8f1;
+  --pink-soft: #faf0f5;
+  --mauve: #c9789a;
+  --text: #3a2a32;
+  --muted: #b89aaa;
+  --white: #ffffff;
+  --line: #f0dde8;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+}
+
+.page { display:none; padding:20px; }
+.page.active { display:block; }
+
+/* HOME */
+.home-title {
+  font-family: 'Playfair Display', serif;
+  font-size:28px;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.btn {
+  display:block;
+  width:100%;
+  margin:10px 0;
+  padding:15px;
+  border-radius:15px;
+  border:none;
+  background:white;
+}
+
+/* TODO */
+.todo-item {
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+  background:white;
+  margin:5px 0;
+  border-radius:10px;
+}
+
+.done { text-decoration: line-through; color: gray; }
+
+/* NOTES */
+textarea {
+  width:100%;
+  height:150px;
+  border-radius:10px;
+  padding:10px;
+  border:1px solid #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div class="page active" id="home">
+  <h1 class="home-title">my little planner 🌸</h1>
+
+  <button class="btn" onclick="goTo('todo')">To-do</button>
+  <button class="btn" onclick="goTo('notes')">Notes</button>
+
+  <p id="quote"></p>
+</div>
+
+<!-- TODO -->
+<div class="page" id="todo">
+  <button onclick="goTo('home')">← back</button>
+
+  <input id="task" placeholder="add task">
+  <button onclick="addTask()">Add</button>
+
+  <div id="list"></div>
+</div>
+
+<!-- NOTES -->
+<div class="page" id="notes">
+  <button onclick="goTo('home')">← back</button>
+  <textarea id="note"></textarea>
+</div>
+
+<script>
+let quotes = [
+"You are capable of amazing things. One task at a time 🌷",
+"إنتِ أقوى مما تظنين — خطوة صغيرة بتفرق كتير ✨",
+"Progress, not perfection. You're doing great 🌸",
+"اليوم ما رح يرجع — اعمليه يستاهل 🌟",
+"She believed she could, so she did 💪",
+"كل إنجاز كبير بيبلش بخطوة صغيرة 🌺",
+"Done is better than perfect. Start now 🎀",
+"روحك بتستاهل كل الأشياء الحلوة 💗",
+"Believe in yourself a little more today ✨",
+"ما في شي بيمنعك تكوني نسخة أحلى منك كل يوم 🌷",
+"You've got this. One thing at a time 🌸",
+"حتى لو بطيئة، إنتِ لسا ماشية 💫",
+"Be your own cheerleader today 🎀",
+"كل يوم فرصة جديدة تبدأ من هون 🌟",
+"Small steps every day = big changes 🌺"
+];
+
+document.getElementById("quote").innerText =
+quotes[Math.floor(Math.random()*quotes.length)];
+
+function goTo(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function addTask(){
+  let input = document.getElementById("task");
+  let div = document.createElement("div");
+  div.className="todo-item";
+  div.innerText=input.value;
+  div.onclick=()=>div.classList.toggle("done");
+  document.getElementById("list").appendChild(div);
+  input.value="";
+}
+</script>
+
+</body>
+</html>
